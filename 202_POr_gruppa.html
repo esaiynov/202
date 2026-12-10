@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>202 ПОр группа</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+      background: #0f172a;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(99, 102, 241, .35), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(236, 72, 153, .25), transparent 40%);
+      background-attachment: fixed;
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      padding: 56px 16px 24px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 6vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #60a5fa, #a78bfa, #f472b6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    header p {
+      margin: 10px 0 0;
+      color: #cbd5e1;
+      font-size: 1.05rem;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 24px auto 60px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+      gap: 22px;
+    }
+
+    a.card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 210px;
+      padding: 22px;
+      border-radius: 18px;
+      text-decoration: none;
+      color: #fff;
+      overflow: hidden;
+      background: var(--bg);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    a.card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, .5);
+    }
+
+    /* большая иконка темы на фоне */
+    a.card::before {
+      content: var(--icon);
+      position: absolute;
+      top: -10px;
+      right: -6px;
+      font-size: 120px;
+      opacity: .28;
+      transform: rotate(-12deg);
+      transition: transform .3s, opacity .3s;
+    }
+
+    a.card:hover::before {
+      transform: rotate(0deg) scale(1.1);
+      opacity: .45;
+    }
+
+    /* затемнение снизу для читаемости */
+    a.card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, .55), transparent 70%);
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .project {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, .4);
+    }
+
+    .names {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .names li {
+      background: rgba(255, 255, 255, .2);
+      backdrop-filter: blur(4px);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: .9rem;
+      font-weight: 600;
+    }
+
+    .go {
+      position: absolute;
+      top: 16px;
+      left: 18px;
+      z-index: 1;
+      font-size: .75rem;
+      font-weight: 600;
+      background: rgba(0, 0, 0, .3);
+      padding: 4px 10px;
+      border-radius: 12px;
+      opacity: 0;
+      transition: opacity .25s;
+    }
+
+    a.card:hover .go {
+      opacity: 1;
+    }
+
+    footer {
+      text-align: center;
+      color: #64748b;
+      padding: 0 16px 30px;
+      font-size: .9rem;
+    }
+
+    /* ===== Адаптивность ===== */
+
+    /* Планшеты */
+    @media (max-width: 768px) {
+      header {
+        padding: 40px 16px 16px;
+      }
+
+      main {
+        gap: 16px;
+        padding: 0 16px;
+        margin: 16px auto 40px;
+      }
+
+      a.card {
+        min-height: 180px;
+        padding: 18px;
+      }
+
+      a.card::before {
+        font-size: 100px;
+      }
+
+      .project {
+        font-size: 1.15rem;
+      }
+    }
+
+    /* Телефоны */
+    @media (max-width: 480px) {
+      header {
+        padding: 30px 12px 10px;
+      }
+
+      header h1 {
+        letter-spacing: 1px;
+      }
+
+      header p {
+        font-size: .95rem;
+      }
+
+      main {
+        gap: 14px;
+        padding: 0 12px;
+      }
+
+      a.card {
+        min-height: 150px;
+        padding: 16px;
+        border-radius: 14px;
+      }
+
+      a.card::before {
+        font-size: 80px;
+        top: -6px;
+        right: -4px;
+      }
+
+      .project {
+        font-size: 1.05rem;
+        margin-bottom: 8px;
+      }
+
+      .names li {
+        font-size: .8rem;
+        padding: 4px 10px;
+      }
+
+      footer {
+        font-size: .8rem;
+      }
+    }
+
+    /* Сенсорные экраны: наведения нет, поэтому подпись видна всегда */
+    @media (hover: none) {
+      .go {
+        opacity: 1;
+      }
+
+      a.card:hover {
+        transform: none;
+      }
+
+      a.card:active {
+        transform: scale(.98);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>202 ПОр группа</h1>
+    <p>Веб-проекты студентов</p>
+  </header>
+
+  <main>
+    <!-- Вместо # вставьте ссылку на сайт -->
+
+    <a class="card" href="#" target="_blank"
+      style="--bg: linear-gradient(135deg,#f9a8d4,#f472b6,#be185d); --icon:'🧁';">
+      <span class="go">Открыть сайт →</span>
+      <div class="content">
+        <div class="project">Выпечка и кондитерская</div>
+        <ul class="names">
+          <li>Султанов Артур</li>
+          <li>Салимгериев Сырым</li>
+        </ul>
+      </div>
+    </a>
+
+    <a class="card" href="#" target="_blank"
+      style="--bg: linear-gradient(135deg,#94a3b8,#475569,#1e293b); --icon:'⚙️';">
+      <span class="go">Открыть сайт →</span>
+      <div class="content">
+        <div class="project">Магазин запчастей</div>
+        <ul class="names">
+          <li>Коноплин Владислав</li>
+          <li>Мокрицов Руслан</li>
+        </ul>
+      </div>
+    </a>
+
+    <a class="card" href="#" target="_blank" style="--bg: linear-gradient(135deg,#d6a77a,#92400e,#451a03); --icon:'☕';">
+      <span class="go">Открыть сайт →</span>
+      <div class="content">
+        <div class="project">Кофейня</div>
+        <ul class="names">
+          <li>Омаргали Санжар</li>
+          <li>Бисенов Кемаль</li>
+        </ul>
+      </div>
+    </a>
+
+    <a class="card" href="#" target="_blank"
+      style="--bg: linear-gradient(135deg,#22d3ee,#2563eb,#1e1b4b); --icon:'📱';">
+      <span class="go">Открыть сайт →</span>
+      <div class="content">
+        <div class="project">Магазин гаджетов</div>
+        <ul class="names">
+          <li>Ларин Кирилл</li>
+          <li>Тишенков Артем</li>
+        </ul>
+      </div>
+    </a>
+
+    <a class="card" href="#" target="_blank"
+      style="--bg: linear-gradient(135deg,#a3e635,#16a34a,#14532d); --icon:'🎵';">
+      <span class="go">Открыть сайт →</span>
+      <div class="content">
+        <div class="project">Музыкальное Вики</div>
+        <ul class="names">
+          <li>Карымгали Нурсаид</li>
+          <li>Жемчужников Владислав</li>
+        </ul>
+      </div>
+    </a>
+
+    <a class="card" href="#" target="_blank"
+      style="--bg: linear-gradient(135deg,#9ca3af,#374151,#0b0b0b); --icon:'⚔️';">
+      <span class="go">Открыть сайт →</span>
+      <div class="content">
+        <div class="project">Вселенная Ведьмака</div>
+        <ul class="names">
+          <li>Зейбель Владислав</li>
+        </ul>
+      </div>
+    </a>
+
+    <a class="card" href="#" target="_blank"
+      style="--bg: linear-gradient(135deg,#a78bfa,#7c3aed,#2e1065); --icon:'🚗';">
+      <span class="go">Открыть сайт →</span>
+      <div class="content">
+        <div class="project">Автосалон</div>
+        <ul class="names">
+          <li>Сайман Ердаулет</li>
+          <li>Кайсаров Абдулхалим</li>
+        </ul>
+      </div>
+    </a>
+
+    <a class="card" href="#" target="_blank"
+      style="--bg: linear-gradient(135deg,#fb7185,#e11d48,#4c0519); --icon:'🎤';">
+      <span class="go">Открыть сайт →</span>
+      <div class="content">
+        <div class="project">Билеты на концерты</div>
+        <ul class="names">
+          <li>Гайнулла Ерасыл</li>
+        </ul>
+      </div>
+    </a>
+
+    <a class="card" href="#" target="_blank"
+      style="--bg: linear-gradient(135deg,#fbbf24,#b45309,#292524); --icon:'💈';">
+      <span class="go">Открыть сайт →</span>
+      <div class="content">
+        <div class="project">Барбершоп</div>
+        <ul class="names">
+          <li>Айбатыр Мадияр</li>
+        </ul>
+      </div>
+    </a>
+
+    <a class="card" href="#" target="_blank"
+      style="--bg: linear-gradient(135deg,#fde68a,#f59e0b,#78350f); --icon:'🐶';">
+      <span class="go">Открыть сайт →</span>
+      <div class="content">
+        <div class="project">Аренда будок для собак</div>
+        <ul class="names">
+          <li>Авраменко Денис</li>
+          <li>Ибраева Аделина</li>
+        </ul>
+      </div>
+    </a>
+
+    <a class="card" href="https://canceleded.github.io/Site-Final-Apex/" target="_blank"
+      style="--bg: linear-gradient(135deg,#f87171,#ea580c,#1c1917); --icon:'💻';">
+      <span class="go">Открыть сайт →</span>
+      <div class="content">
+        <div class="project">Изучение веб-вёрстки</div>
+        <ul class="names">
+          <li>Узакбаев Әбілқайыр</li>
+        </ul>
+      </div>
+    </a>
+
+    <a class="card" href="#" target="_blank"
+      style="--bg: linear-gradient(135deg,#d4a373,#8b5e34,#3f2a14); --icon:'🪑';">
+      <span class="go">Открыть сайт →</span>
+      <div class="content">
+        <div class="project">Изготовление кухонной мебели</div>
+        <ul class="names">
+          <li>Советов Дамир</li>
+        </ul>
+      </div>
+    </a>
+
+    <a class="card" href="#" target="_blank"
+      style="--bg: linear-gradient(135deg,#67e8f9,#0891b2,#164e63); --icon:'📰';">
+      <span class="go">Открыть сайт →</span>
+      <div class="content">
+        <div class="project">Новостной сайт</div>
+        <ul class="names">
+          <li>Алпысбай Даулет</li>
+        </ul>
+      </div>
+    </a>
+  </main>
+
+  <footer>Актюбинский Высший политехнический колледж · 202 ПОр</footer>
+
+</body>
+
+</html>
